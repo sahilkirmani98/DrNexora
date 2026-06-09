@@ -1,0 +1,41 @@
+{
+  "name": "drnexora",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev start:dev --parallel",
+    "dev:web": "pnpm --filter @drnexora/web dev",
+    "dev:api": "pnpm --filter @drnexora/api start:dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "prisma": "pnpm --filter @drnexora/api exec prisma",
+    "prisma:generate": "pnpm --filter @drnexora/api exec prisma generate",
+    "prisma:migrate": "pnpm --filter @drnexora/api exec prisma migrate dev",
+    "prisma:migrate:deploy": "pnpm --filter @drnexora/api exec prisma migrate deploy",
+    "prisma:seed": "pnpm --filter @drnexora/api db:seed",
+    "prisma:studio": "pnpm --filter @drnexora/api exec prisma studio",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:reset": "docker compose down -v",
+    "docker:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prisma": "^5.9.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "@types/node": "^20.11.0",
+    "bcryptjs": "^2.4.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@prisma/client": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "prisma": {
+    "schema": "./prisma/schema.prisma",
+    "seed": "ts-node -r tsconfig-paths/register prisma/seed.ts"
+  }
+}
